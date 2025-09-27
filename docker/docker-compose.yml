@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: sepsis-mqtt-broker
+    ports:
+      - "1884:1883"  # Mapped to 1884 to avoid conflict with Docker Desktop
+      - "9002:9001"  # WebSocket port (optional)
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    restart: unless-stopped
+    networks:
+      - sepsis-network
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+
+networks:
+  sepsis-network:
+    driver: bridge
